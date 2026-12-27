@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Docs</title><meta name="description" content="Project documentation."><script>// Light/dark theme toggle. Inlined in <head>, so the theme is set before the
+// first paint. Follows the system setting until the reader picks another theme.
+(function () {
+  var storageKey = "justypdocs.theme";
+  var root = document.documentElement;
+  var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  var choice = null;
+
+  function systemTheme() {
+    return systemDark.matches ? "dark" : "light";
+  }
+
+  function load() {
+    try {
+      choice = localStorage.getItem(storageKey);
+    } catch (error) {
+      // Without storage the choice lasts until the next page.
+    }
+    apply();
+  }
+
+  function apply() {
+    root.dataset.theme = choice === "light" || choice === "dark" ? choice : systemTheme();
+    document.querySelectorAll(".jtd-theme-toggle").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+    });
+  }
+
+  function toggle() {
+    var next = root.dataset.theme === "dark" ? "light" : "dark";
+    // Picking the system's theme goes back to following the system.
+    choice = next === systemTheme() ? null : next;
+    try {
+      if (choice) {
+        localStorage.setItem(storageKey, choice);
+      } else {
+        localStorage.removeItem(storageKey);
+      }
+    } catch (error) {
+      // See load().
+    }
+    apply();
+  }
+
+  load();
+  systemDark.addEventListener("change", apply);
+  document.addEventListener("DOMContentLoaded", apply);
+  // Pages open in other tabs, or restored by the back button.
+  window.addEventListener("storage", load);
+  window.addEventListener("pageshow", load);
+  document.addEventListener("click", function (event) {
+    if (event.target.closest(".jtd-theme-toggle")) {
+      toggle();
+    }
+  });
+})();
+</script><link rel="stylesheet" href="/pagefind/pagefind-component-ui.css"><script type="module" src="/pagefind/pagefind-component-ui.js"></script><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/layout.css"><link rel="stylesheet" href="/assets/css/navigation.css"><link rel="stylesheet" href="/assets/css/content.css"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/theme.css"><link rel="stylesheet" href="/assets/css/search.css"></head><body><header class="side-bar"><div class="site-header"><a class="site-title" href="/">My Docs</a><div class="site-header-tools"><div class="jtd-search jtd-search-compact"><pagefind-modal-trigger placeholder="Search" compact hide-shortcut></pagefind-modal-trigger></div><button class="jtd-theme-toggle" type="button" title="Toggle dark theme" aria-label="Dark theme" aria-pressed="false"><svg class="jtd-icon jtd-icon-sun" aria-hidden="true"><use href="/assets/icons/symbols.svg#sun"></use></svg><svg class="jtd-icon jtd-icon-moon" aria-hidden="true"><use href="/assets/icons/symbols.svg#moon"></use></svg></button></div><button class="site-button" id="menu-button" aria-label="Menu" aria-expanded="false"><svg class="jtd-icon jtd-icon-menu" aria-hidden="true"><use href="/assets/icons/symbols.svg#menu"></use></svg></button></div><nav class="jtd-nav" aria-label="Main"><ul class="jtd-nav-list"><li class="jtd-nav-item active" data-nav-id="home"><a class="jtd-nav-link active" href="/index.html">Home</a></li></ul></nav><div class="site-footer">Built with justypdocs</div></header><div class="main" id="top"><div class="main-header main-header-default" id="main-header"><div class="jtd-search"><pagefind-modal-trigger placeholder="Search"></pagefind-modal-trigger></div><button class="jtd-theme-toggle" type="button" title="Toggle dark theme" aria-label="Dark theme" aria-pressed="false"><svg class="jtd-icon jtd-icon-sun" aria-hidden="true"><use href="/assets/icons/symbols.svg#sun"></use></svg><svg class="jtd-icon jtd-icon-moon" aria-hidden="true"><use href="/assets/icons/symbols.svg#moon"></use></svg></button></div><div class="main-content-wrap"><div class="main-content" id="main-content"><main class="jtd-page" data-pagefind-body><h1>My Docs</h1><p>Welcome to your new documentation site. Edit <code>pages/home.typ</code> to change this page.</p><h2 id="adding-a-page">Adding a page</h2><ol><li>Create a file under <code>pages/</code>, using this one as a starting point.</li><li>Give it a unique <code>id</code>.</li><li>Add a matching entry to <code>nav</code> in <code>site.typ</code>.</li></ol></main></div></div></div><pagefind-config bundle-path="/pagefind/" base-url="/" excerpt-ellipsis="…"></pagefind-config><pagefind-modal reset-on-close></pagefind-modal><script src="/assets/js/site.js"></script></body></html>

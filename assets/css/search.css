@@ -1,0 +1,51 @@
+/* Search box and dialog: Pagefind's components in the site theme's colors. */
+
+:root {
+  --pf-font: var(--jtd-font-body);
+  --pf-text: var(--jtd-body-heading);
+  --pf-text-secondary: var(--jtd-body-text);
+  --pf-text-muted: var(--jtd-body-text);
+  --pf-mark: var(--jtd-link);
+  --pf-background: var(--jtd-body-background);
+  --pf-hover: var(--jtd-feedback);
+  --pf-border: var(--jtd-border);
+  --pf-border-focus: var(--jtd-link);
+  --pf-border-radius: var(--jtd-border-radius);
+  --pf-outline-focus: var(--jtd-link);
+  --pf-skeleton: var(--jtd-feedback);
+  --pf-skeleton-shine: var(--jtd-border);
+  --pf-error-bg: var(--jtd-body-background);
+  --pf-error-border: var(--jtd-component-red);
+  --pf-error-text: var(--jtd-component-red);
+  --pf-error-text-secondary: var(--jtd-body-text);
+  --pf-modal-max-width: 40rem;
+}
+
+/* Defined once Pagefind has indexed the built site. */
+pagefind-modal-trigger:not(:defined) {
+  display: none;
+}
+
+.jtd-search {
+  display: flex;
+  flex: 0 1 18rem;
+  min-width: 0;
+  margin-right: auto;
+  padding-left: var(--jtd-spacing-unit);
+}
+
+.jtd-search pagefind-modal-trigger {
+  width: 100%;
+}
+
+.jtd-search-compact {
+  flex: 0 0 auto;
+  margin-right: 0;
+  padding-left: 0;
+}
+
+@media print {
+  .jtd-search {
+    display: none;
+  }
+}
